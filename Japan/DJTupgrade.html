@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyFlow × DJT Kana — ฝึกจำ Hiragana & Katakana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Falling Sakura Petals Overlay -->
+  <canvas id="sakura-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Left Sidebar (StudyFlow style) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M5 17C7.5 11.5 12.5 7 19 6C17 10.5 13 14.5 7 17.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6.5 11.5C8.5 7.5 12.5 4.8 17 4.2" stroke="#F497B6" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="brand-name">StudyFlow</span>
+            <span class="brand-sub">DJT Kana 🌸</span>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Main Navigation">
+          <button class="nav-item active" data-view="dashboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-item" data-view="hiragana">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14.5"/><path d="M4 19.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2"/><path d="M8 8h8M8 12h6"/></svg>
+            <span>Hiragana</span>
+            <span class="nav-badge" id="nav-badge-h">0/28</span>
+          </button>
+          <button class="nav-item" data-view="katakana">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M12 9v7"/></svg>
+            <span>Katakana</span>
+            <span class="nav-badge" id="nav-badge-k">0/28</span>
+          </button>
+          <button class="nav-item" data-view="planner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"/></svg>
+            <span>Study Planner</span>
+          </button>
+          <button class="nav-item" data-view="notes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+            <span>Notes</span>
+          </button>
+          <button class="nav-item" data-view="settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-profile">
+        <div class="avatar" id="sidebar-avatar">あ</div>
+        <div class="profile-meta">
+          <div class="profile-name" id="sidebar-name">Kana Learner</div>
+          <div class="profile-role" id="sidebar-rank">Streak 0 วัน</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="search" id="global-search" placeholder="ค้นหาตัวอักษร, romaji, หรือแถว เช่น me, shi, か, カ..." autocomplete="off" />
+          <div class="search-results hidden" id="search-results"></div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="pill-btn theme-toggle" id="theme-quick-btn" type="button" title="สลับโหมดสว่าง/โหมดมืด" aria-label="สลับโหมดมืด">
+            <span id="theme-quick-icon">🌙</span>
+            <span id="theme-quick-label">โหมดมืด</span>
+          </button>
+          <button class="pill-btn sakura-toggle" id="sakura-quick-btn" type="button" title="ปรับความหนาแน่นกลีบซากุระ">
+            <span>🌸</span>
+            <span id="sakura-quick-label">ซากุระ: ปกติ</span>
+          </button>
+          <div class="streak-pill" title="จำนวนข้อที่ตอบถูกวันนี้">
+            <span>🎯</span>
+            <span id="topbar-goal">0/30 ข้อ</span>
+          </div>
+          <div class="avatar top-avatar" id="top-avatar" title="โปรไฟล์ผู้เรียน">あ</div>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <main class="content">
+        <!-- ==================== DASHBOARD VIEW ==================== -->
+        <section class="view active" id="view-dashboard">
+          <div class="page-head">
+            <div>
+              <h1 id="welcome-title">Welcome back, Kana Learner! 👋</h1>
+              <p class="subtitle" id="welcome-subtitle">พร้อมลุยจำตัวอักษรญี่ปุ่นวันนี้หรือยัง? ติ๊กเลือกแถวที่ยังไม่แม่นแล้วเริ่มฝึกได้เลย</p>
+            </div>
+            <button class="btn-primary" id="new-session-btn">+ New Study Session</button>
+          </div>
+
+          <!-- Top Row: Continue Learning + Focus Timer -->
+          <div class="top-grid">
+            <div class="card continue-card">
+              <div class="continue-left">
+                <div class="card-kicker">
+                  <span>📖</span> Continue Learning
+                </div>
+                <h2 class="continue-title">Hiragana &amp; Katakana Mastery</h2>
+                <div class="progress-stats">
+                  <strong id="mastery-percent">0% Complete</strong>
+                  <span id="mastery-summary">จำได้แล้ว 0 / 56 แถว (0 / 214 ตัว)</span>
+                </div>
+                <p class="next-up" id="next-up-text">Next up: เริ่มติ๊กฝึกแถว や หรือ กด Resume Study เพื่อฝึกต่อ</p>
+                <div class="progress-track">
+                  <div class="progress-fill" id="mastery-bar" style="width: 0%;"></div>
+                </div>
+                <div class="continue-actions">
+                  <button class="btn-primary" id="resume-study-btn">Resume Study</button>
+                  <button class="btn-secondary" id="tick-next-btn">ติ๊กแถวถัดไปที่ยังไม่จำ</button>
+                </div>
+              </div>
+              <div class="continue-art" aria-hidden="true">
+                <div class="art-card">
+                  <span class="art-kana-main">あ</span>
+                  <span class="art-kana-sub">ア ・ か ・ カ</span>
+                  <div class="art-bars"><span></span><span></span><span></span></div>
+                </div>
+                <span class="art-petal p1">🌸</span>
+                <span class="art-petal p2">🌸</span>
+              </div>
+            </div>
+
+            <div class="card timer-card">
+              <div class="timer-head">
+                <div class="card-kicker"><span>⏱️</span> Focus Timer</div>
+                <div class="ring-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" class="timer-ring">
+                    <circle cx="20" cy="20" r="16" class="ring-bg"/>
+                    <circle cx="20" cy="20" r="16" class="ring-fg" id="timer-ring-fg"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="timer-display" id="timer-display">25:00</div>
+              <div class="timer-controls">
+                <button class="btn-primary btn-sm" id="timer-start">Start</button>
+                <button class="btn-secondary btn-sm" id="timer-pause">Pause</button>
+                <button class="btn-secondary btn-sm" id="timer-reset">Reset</button>
+              </div>
+              <div class="timer-modes">
+                <button class="mode-link active" data-minutes="25">Pomodoro</button>
+                <span>·</span>
+                <button class="mode-link" data-minutes="5">Short Break</button>
+                <span>·</span>
+                <button class="mode-link" data-minutes="15">Long Break</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- HERO: DJT Kana Quiz & Collapsible Options -->
+          <section class="card djt-section" id="djt-practice-card">
+            <div class="djt-header">
+              <h2 class="djt-title">DJT Kana</h2>
+              <div class="djt-chips">
+                <span class="stat-chip auto-chip" id="chip-autocheck">⚡ ตรวจอัตโนมัติ</span>
+                <span class="stat-chip" id="chip-streak">🔥 Streak: 0</span>
+                <span class="stat-chip" id="chip-accuracy">✅ Accuracy: —</span>
+                <span class="stat-chip" id="chip-active">📌 กำลังฝึก: 0 ตัว</span>
+              </div>
+            </div>
+
+            <!-- Main Prompt Box matching DJT Kana image.png -->
+            <div class="quiz-stage" id="quiz-stage">
+              <div class="quiz-mode-bar">
+                <button class="quiz-pill active" data-quiz-mode="checked">ตามที่ติ๊ก</button>
+                <button class="quiz-pill" data-quiz-mode="missed">ทบทวนตัวที่พลาด <span id="missed-count">0</span></button>
+                <button class="quiz-pill" data-quiz-mode="unmastered">เฉพาะแถวที่ยังไม่จำ</button>
+              </div>
+
+              <div class="kana-prompt-wrap" id="kana-prompt-wrap" tabindex="0" title="เอาเมาส์ชี้หรือแตะเพื่อดูคำอ่าน (Romaji)">
+                <div class="kana-script-badge" id="kana-script-badge">Hiragana · แถว ま</div>
+                <div class="kana-char" id="kana-char">め</div>
+                <div class="kana-romaji-reveal" id="kana-romaji-reveal">me</div>
+              </div>
+
+              <form class="quiz-form" id="quiz-form" autocomplete="off">
+                <input
+                  type="text"
+                  id="kana-input"
+                  class="kana-input"
+                  placeholder="พิมพ์ romaji ที่นี่..."
+                  aria-label="Type romanization"
+                  autocapitalize="none"
+                  autocorrect="off"
+                  spellcheck="false"
+                />
+                <button type="button" class="btn-secondary btn-sm skip-btn" id="skip-btn" title="ข้ามตัวนี้">ข้าม →</button>
+              </form>
+
+              <p class="quiz-hint" id="quiz-feedback">
+                Hover over the kana to show its romanization and type the answer. (ชี้ที่ตัวอักษรเพื่อดูคำอ่าน)
+              </p>
+
+              <div class="quiz-actions-row">
+                <div class="djt-links">
+                  <button type="button" class="text-link" id="play-sound-btn">🔊 Play sound</button>
+                  <button type="button" class="text-link" id="stroke-order-btn">✍️ Stroke order</button>
+                  <button type="button" class="text-link" id="voice-practice-btn">🎙️ Speak check</button>
+                </div>
+
+                <div class="dtj-mastery-flow">
+                  <button type="button" class="btn-master-next" id="master-and-next-btn" title="มาร์กแถวนี้ว่าจำได้แล้ว และเลื่อนไปติ๊กแถวถัดไป">
+                    ✓ จำแถว <span id="current-col-label">ま</span> ได้แล้ว → ติ๊กแถวถัดไป
+                  </button>
+                </div>
+              </div>
+              <div class="voice-status hidden" id="voice-status"></div>
+            </div>
+
+            <!-- Options Header matching DJT Kana -->
+            <div class="options-bar">
+              <span class="options-title">Options</span>
+              <div class="options-bar-right">
+                <span class="options-tip">ติ๊กเลือกทีละหมวด (เช่น a i u e o) · คลิกป้าย ✓ เมื่อจำได้แล้ว</span>
+                <button type="button" class="text-link" id="toggle-options-btn">hide</button>
+              </div>
+            </div>
+
+            <div class="options-body" id="options-body">
+              <div id="djt-grids-container"></div>
+            </div>
+          </section>
+
+          <!-- Bottom Row: 3 StudyFlow Cards -->
+          <div class="bottom-grid">
+            <div class="card">
+              <div class="card-head-row">
+                <div class="card-kicker"><span>📊</span> Weekly Study</div>
+                <span class="muted-sm" id="weekly-total">0 ข้อสัปดาห์นี้</span>
+              </div>
+              <div class="weekly-subtitle" id="weekly-subtitle">
+                <span class="legend-dot indigo"></span> ข้อที่ฝึก
+                <span class="legend-dot teal"></span> ตอบถูก
+              </div>
+              <div class="bar-chart" id="weekly-chart" aria-label="Weekly study bar chart"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head-row">
+                <div class="card-kicker"><span>📋</span> Upcoming Tasks</div>
+                <button class="text-link small-link" id="add-task-toggle">+ เพิ่ม</button>
+              </div>
+              <form class="add-task-form hidden" id="add-task-form">
+                <input type="text" id="new-task-input" placeholder="เช่น จำแถว や–ん ให้ครบ..." maxlength="80" />
+                <button type="submit" class="btn-primary btn-sm">เพิ่ม</button>
+              </form>
+              <ul class="task-list" id="task-list"></ul>
+            </div>
+
+            <div class="card">
+              <div class="card-head-row">
+                <div class="card-kicker"><span>🗂️</span> Quick Decks</div>
+              </div>
+              <div class="deck-grid" id="quick-decks"></div>
+              <button class="btn-outline-full" id="custom-mix-btn">+ Mix Unmastered Rows</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== HIRAGANA VIEW ==================== -->
+        <section class="view" id="view-hiragana">
+          <div class="page-head">
+            <div>
+              <h1>Hiragana (ひらがな)</h1>
+              <p class="subtitle">คลิกหัวคอลัมน์เพื่อติ๊กฝึก หรือคลิกที่ตัวอักษรเพื่อเปิดดูคำช่วยจำและฝึกเขียน</p>
+            </div>
+            <button class="btn-primary" data-jump-quiz="h-basic">เริ่มฝึก Hiragana</button>
+          </div>
+          <div class="card" id="hiragana-full-board"></div>
+        </section>
+
+        <!-- ==================== KATAKANA VIEW ==================== -->
+        <section class="view" id="view-katakana">
+          <div class="page-head">
+            <div>
+              <h1>Katakana (カタカナ)</h1>
+              <p class="subtitle">คลิกหัวคอลัมน์เพื่อติ๊กฝึก หรือคลิกที่ตัวอักษรเพื่อเปิดดูคำช่วยจำและฝึกเขียน</p>
+            </div>
+            <button class="btn-primary" data-jump-quiz="k-basic">เริ่มฝึก Katakana</button>
+          </div>
+          <div class="card" id="katakana-full-board"></div>
+        </section>
+
+        <!-- ==================== STUDY PLANNER VIEW ==================== -->
+        <section class="view" id="view-planner">
+          <div class="page-head">
+            <div>
+              <h1>Study Planner — แผนจำทีละแถว (แบบ DTJ)</h1>
+              <p class="subtitle">จำส่วนไหนได้แล้วให้กด <strong>จำได้แล้ว</strong> เพื่อเก็บเข้าคลัง แล้วติ๊กแถวถัดไปที่อยากฝึกเพิ่ม</p>
+            </div>
+            <button class="btn-primary" id="planner-next-btn">ติ๊กแถวถัดไป 2 แถว</button>
+          </div>
+          <div id="planner-sections" class="planner-sections"></div>
+        </section>
+
+        <!-- ==================== NOTES VIEW ==================== -->
+        <section class="view" id="view-notes">
+          <div class="page-head">
+            <div>
+              <h1>Notes — ตัวอักษรที่มักสับสน &amp; โน้ตส่วนตัว</h1>
+              <p class="subtitle">เปรียบเทียบคู่ตัวอักษรยอดฮิตที่จำสลับกันบ่อย พร้อมสมุดโน้ตส่วนตัวที่บันทึกไว้ในเครื่อง</p>
+            </div>
+          </div>
+
+          <div class="notes-grid">
+            <div class="card">
+              <div class="card-kicker"><span>💡</span> คู่ตัวอักษรที่มักสับสน</div>
+              <div class="confuse-list">
+                <div class="confuse-item">
+                  <div class="confuse-pair"><span>シ</span> vs <span>ツ</span></div>
+                  <div class="confuse-desc"><strong>シ (shi)</strong> ขีดแนวนอนกว่า ปลายชี้ขึ้นทางขวาเหมือนหน้ายิ้ม · <strong>ツ (tsu)</strong> ขีดตั้งชันลงมาจากด้านบน</div>
+                </div>
+                <div class="confuse-item">
+                  <div class="confuse-pair"><span>ソ</span> vs <span>ン</span></div>
+                  <div class="confuse-desc"><strong>ソ (so)</strong> ลากลงมาจากด้านบน · <strong>ン (n)</strong> ตวัดขึ้นจากด้านล่างซ้าย</div>
+                </div>
+                <div class="confuse-item">
+                  <div class="confuse-pair"><span>め</span> vs <span>ぬ</span></div>
+                  <div class="confuse-desc"><strong>め (me)</strong> หางโล่งไม่มีห่วง · <strong>ぬ (nu)</strong> มีห่วงม้วนเหมือนเส้นบะหมี่ (noodle)</div>
+                </div>
+                <div class="confuse-item">
+                  <div class="confuse-pair"><span>わ</span> vs <span>れ</span> vs <span>ね</span></div>
+                  <div class="confuse-desc"><strong>わ (wa)</strong> โค้งเรียบเข้า · <strong>れ (re)</strong> ตวัดออกขวา · <strong>ね (ne)</strong> ม้วนห่วงกลม</div>
+                </div>
+                <div class="confuse-item">
+                  <div class="confuse-pair"><span>は</span> vs <span>ほ</span> vs <span>ま</span></div>
+                  <div class="confuse-desc"><strong>は (ha)</strong> ขีดบน 1 เส้น · <strong>ほ (ho)</strong> มี 2 เส้นใต้หลังคา · <strong>ま (ma)</strong> มีเส้นตั้งทะลุ 2 ขีด</div>
+                </div>
+                <div class="confuse-item">
+                  <div class="confuse-pair"><span>る</span> vs <span>ろ</span></div>
+                  <div class="confuse-desc"><strong>る (ru)</strong> มีห่วงกลมตรงหาง · <strong>ろ (ro)</strong> ไม่มีห่วงเหมือนเลข 3</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-kicker"><span>📝</span> โน้ตส่วนตัวของฉัน</div>
+              <p class="muted-sm" style="margin:6px 0 10px;">บันทึกอัตโนมัติในเบราว์เซอร์ของคุณ</p>
+              <textarea id="personal-notes" class="personal-notes" placeholder="เขียนเทคนิคจำของคุณเอง เช่น แถวที่ต้องเน้น, คำศัพท์ที่เจอ..."></textarea>
+              <div class="notes-footer">
+                <span class="muted-sm" id="notes-saved-label">ยังไม่ได้แก้ไข</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SETTINGS VIEW ==================== -->
+        <section class="view" id="view-settings">
+          <div class="page-head">
+            <div>
+              <h1>Settings — ตั้งค่าการฝึก</h1>
+              <p class="subtitle">ปรับแต่งหน้าตา กลีบซากุระ เสียงอ่าน และพฤติกรรมของแบบฝึกหัด</p>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <div class="card">
+              <div class="card-kicker" style="margin-bottom:14px;"><span>👤</span> โปรไฟล์ &amp; เป้าหมาย</div>
+              <label class="field">
+                <span>ชื่อผู้เรียน</span>
+                <input type="text" id="setting-name" placeholder="Kana Learner" maxlength="32" />
+              </label>
+              <label class="field">
+                <span>เป้าหมายต่อวัน (จำนวนข้อ)</span>
+                <input type="number" id="setting-goal" min="5" max="300" step="5" value="30" />
+              </label>
+            </div>
+
+            <div class="card">
+              <div class="card-kicker" style="margin-bottom:14px;"><span>🌸</span> ธีม &amp; กลีบดอกซากุระ</div>
+              <label class="toggle-row" style="margin-bottom:10px;">
+                <span>โหมดมืด (Dark Mode)</span>
+                <input type="checkbox" id="setting-darkmode" />
+              </label>
+              <label class="field">
+                <span>ความหนาแน่นของกลีบดอกไม้</span>
+                <select id="setting-sakura">
+                  <option value="off">ปิด (Off)</option>
+                  <option value="light">เบา (Light)</option>
+                  <option value="normal" selected>ปกติ (Normal)</option>
+                  <option value="heavy">เยอะ (Sakura Storm)</option>
+                </select>
+              </label>
+              <p class="muted-sm">หมายเหตุ: ระบบจะเคารพค่า Reduced Motion ของอุปกรณ์โดยอัตโนมัติหากเปิดใช้งานไว้</p>
+            </div>
+
+            <div class="card">
+              <div class="card-kicker" style="margin-bottom:14px;"><span>⚙️</span> แบบฝึกหัด &amp; เสียงอ่าน</div>
+              <label class="toggle-row">
+                <span>ตรวจคำตอบอัตโนมัติทันทีที่พิมพ์ (Auto-check)</span>
+                <input type="checkbox" id="setting-autocheck" checked />
+              </label>
+              <label class="toggle-row">
+                <span>เล่นเสียงอ่านญี่ปุ่นอัตโนมัติเมื่อขึ้นข้อใหม่</span>
+                <input type="checkbox" id="setting-autoplay" />
+              </label>
+              <label class="toggle-row">
+                <span>รับคำอ่านทางเลือก (เช่น si, ti, tu, hu, wo)</span>
+                <input type="checkbox" id="setting-alt-romaji" checked />
+              </label>
+              <label class="field" style="margin-top:12px;">
+                <span>ความเร็วเสียงอ่าน (<span id="rate-label">0.9×</span>)</span>
+                <input type="range" id="setting-rate" min="0.5" max="1.3" step="0.1" value="0.9" />
+              </label>
+            </div>
+
+            <div class="card danger-card">
+              <div class="card-kicker" style="margin-bottom:10px;"><span>🗑️</span> จัดการข้อมูล</div>
+              <p class="muted-sm" style="margin-bottom:14px;">ข้อมูลทั้งหมดถูกเก็บไว้ในเบราว์เซอร์ของคุณ (LocalStorage) สามารถรีเซ็ตเพื่อเริ่มใหม่ได้</p>
+              <button class="btn-danger" id="reset-progress-btn">รีเซ็ตความคืบหน้าทั้งหมด</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Stroke Order & Writing Practice Modal -->
+  <div class="modal-backdrop hidden" id="stroke-modal" role="dialog" aria-modal="true" aria-labelledby="stroke-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="stroke-modal-title">Stroke Order &amp; Writing Practice</h3>
+          <p class="muted-sm" id="stroke-modal-sub">ฝึกเขียนตามรอยและดูคำช่วยจำ</p>
+        </div>
+        <button class="icon-close" id="close-stroke-modal" aria-label="Close">×</button>
+      </div>
+
+      <div class="stroke-modal-body">
+        <div class="writing-pad-wrap">
+          <div class="writing-guide" id="writing-guide">め</div>
+          <canvas id="writing-canvas" width="260" height="260"></canvas>
+          <div class="writing-tools">
+            <button type="button" class="btn-secondary btn-sm" id="clear-pad-btn">ล้างกระดาน</button>
+            <button type="button" class="btn-secondary btn-sm" id="toggle-guide-btn">ซ่อน/แสดงเส้นไกด์</button>
+          </div>
+        </div>
+
+        <div class="stroke-info">
+          <div class="stroke-badge-row">
+            <span class="info-pill" id="modal-romaji">me</span>
+            <span class="info-pill" id="modal-strokes">2 ขีด</span>
+            <span class="info-pill" id="modal-script">Hiragana</span>
+          </div>
+          <div class="mnemonic-box">
+            <strong>💡 เทคนิคช่วยจำ</strong>
+            <p id="modal-mnemonic">—</p>
+          </div>
+          <div class="mnemonic-box">
+            <strong>⌨️ คำอ่านที่ระบบรับ</strong>
+            <p id="modal-accept">me</p>
+          </div>
+          <button type="button" class="btn-primary" id="modal-play-sound" style="width:100%; margin-top:8px;">🔊 ฟังเสียงอ่าน</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="kana-data.js"></script>
+  <script src="sakura.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
