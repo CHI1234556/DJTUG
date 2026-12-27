@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <!-- Falling Sakura Petals Overlay -->
@@ -61,7 +61,7 @@
       </div>
 
       <div class="sidebar-profile">
-        <div class="avatar" id="sidebar-avatar">あ</div>
+        <label class="avatar avatar-picker" title="เปลี่ยนรูปโปรไฟล์" aria-label="เปลี่ยนรูปโปรไฟล์"><img id="sidebar-avatar-img" alt="รูปโปรไฟล์"><span id="sidebar-avatar">あ</span><input id="avatar-upload" type="file" accept="image/*" hidden></label>
         <div class="profile-meta">
           <div class="profile-name" id="sidebar-name">Kana Learner</div>
           <div class="profile-role" id="sidebar-rank">Streak 0 วัน</div>
@@ -85,6 +85,7 @@
             <span id="theme-quick-icon">🌙</span>
             <span id="theme-quick-label">โหมดมืด</span>
           </button>
+          <button class="pill-btn language-toggle" id="language-toggle" type="button" aria-label="Switch language to English" title="Switch language">EN</button>
           <button class="pill-btn sakura-toggle" id="sakura-quick-btn" type="button" title="ปรับความหนาแน่นกลีบซากุระ">
             <span>🌸</span>
             <span id="sakura-quick-label">ซากุระ: ปกติ</span>
@@ -93,7 +94,7 @@
             <span>🎯</span>
             <span id="topbar-goal">0/30 ข้อ</span>
           </div>
-          <div class="avatar top-avatar" id="top-avatar" title="โปรไฟล์ผู้เรียน">あ</div>
+          <label class="avatar top-avatar avatar-picker" id="top-avatar" for="avatar-upload" title="เปลี่ยนรูปโปรไฟล์" aria-label="เปลี่ยนรูปโปรไฟล์"><img id="top-avatar-img" alt="รูปโปรไฟล์"><span id="top-avatar-char">あ</span></label>
         </div>
       </header>
 
@@ -380,6 +381,14 @@
                 <span>ชื่อผู้เรียน</span>
                 <input type="text" id="setting-name" placeholder="Kana Learner" maxlength="32" />
               </label>
+              <div class="field profile-picture-setting">
+                <span id="setting-avatar-label">รูปโปรไฟล์</span>
+                <div class="profile-picture-actions">
+                  <img id="setting-avatar-preview" class="settings-avatar-preview" alt="รูปโปรไฟล์ปัจจุบัน" />
+                  <label class="btn-secondary btn-sm" for="avatar-upload" id="setting-avatar-pick">เลือกรูป</label>
+                  <button type="button" class="btn-secondary btn-sm" id="setting-avatar-reset">ใช้รูปเริ่มต้น</button>
+                </div>
+              </div>
               <label class="field">
                 <span>เป้าหมายต่อวัน (จำนวนข้อ)</span>
                 <input type="number" id="setting-goal" min="5" max="300" step="5" value="30" />
@@ -482,6 +491,7 @@
   <script src="kana-data.js"></script>
   <script src="sakura.js"></script>
   <script src="audio.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
+  <script src="language.js?v=8"></script>
 </body>
 </html>
