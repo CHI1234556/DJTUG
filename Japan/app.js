@@ -23,7 +23,8 @@
     return {
       profile: {
         name: 'Kana Learner',
-        dailyGoal: 30
+        dailyGoal: 30,
+        avatar: ''
       },
       settings: {
         theme: 'light',
@@ -112,6 +113,71 @@
     el.classList.remove('hidden');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+  }
+
+  /* Profile picture: resize to a small data URL saved inside state.profile.avatar */
+  const AVATAR_MAX_FILE = 8 * 1024 * 1024;
+  const AVATAR_MAX_EDGE = 256;
+
+  function applyAvatar() {
+    const src = typeof state.profile.avatar === 'string' ? state.profile.avatar : '';
+    ['sidebar-avatar-img', 'top-avatar-img', 'setting-avatar-preview'].forEach(id => {
+      const img = document.getElementById(id);
+      if (!img) return;
+      if (src) {
+        if (img.getAttribute('src') !== src) img.src = src;
+      } else if (img.hasAttribute('src')) {
+        img.removeAttribute('src');
+      }
+      img.closest('.avatar')?.classList.toggle('has-avatar', Boolean(src));
+      if (id === 'setting-avatar-preview') img.classList.toggle('hidden', !src);
+    });
+  }
+
+  function handleAvatarUpload(file) {
+    if (!file) return; // user cancelled the file picker
+    if (!file.type || !file.type.startsWith('image/')) {
+      showToast('กรุณาเลือกไฟล์รูปภาพเท่านั้น');
+      return;
+    }
+    if (file.size > AVATAR_MAX_FILE) {
+      showToast('ไฟล์รูปใหญ่เกินไป (สูงสุด 8 MB)');
+      return;
+    }
+    const reader = new FileReader();
+    const fail = () => showToast('ไม่สามารถอ่านไฟล์รูปได้');
+    reader.onerror = fail;
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = fail;
+      img.onload = () => {
+        try {
+          const scale = Math.min(1, AVATAR_MAX_EDGE / Math.max(img.naturalWidth, img.naturalHeight));
+          const w = Math.max(1, Math.round(img.naturalWidth * scale));
+          const h = Math.max(1, Math.round(img.naturalHeight * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          if (dataUrl.length > 900000) {
+            showToast('ไฟล์รูปใหญ่เกินไป (สูงสุด 8 MB)');
+            return;
+          }
+          state.profile.avatar = dataUrl;
+          saveState();
+          applyAvatar();
+          showToast('อัปเดตรูปโปรไฟล์แล้ว ✓');
+        } catch (e) {
+          fail();
+        }
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
   }
 
   function getAcceptedRomaji(it) {
@@ -483,6 +549,7 @@
     // Header & Welcome
     document.getElementById('sidebar-name').textContent = state.profile.name || 'Kana Learner';
     document.getElementById('welcome-title').textContent = `Welcome back, ${state.profile.name || 'Kana Learner'}! 👋`;
+    applyAvatar();
     document.getElementById('sidebar-rank').textContent = `Streak ${state.stats.dayStreak} วัน`;
 
     const today = todayKey();
@@ -849,6 +916,19 @@
     // Sidebar navigation
     document.querySelectorAll('.nav-item').forEach(btn => {
       btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+
+    // Profile picture picker (sidebar avatar and topbar avatar share one input)
+    const avatarInput = document.getElementById('avatar-upload');
+    avatarInput?.addEventListener('change', (e) => {
+      handleAvatarUpload(e.target.files && e.target.files[0]);
+      e.target.value = '';
+    });
+    document.getElementById('setting-avatar-reset')?.addEventListener('click', () => {
+      state.profile.avatar = '';
+      saveState();
+      applyAvatar();
+      showToast('ใช้รูปโปรไฟล์เริ่มต้นแล้ว');
     });
 
     document.getElementById('mobile-menu-btn').addEventListener('click', () => {
